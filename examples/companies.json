@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "companies": [
+    {
+      "company": "Örnek Veri Atölyesi",
+      "city": "İzmir",
+      "area": "Veri görselleştirme",
+      "status": "Teyit bekliyor",
+      "interest": "Ölçüm verilerini anlaşılır grafiklere dönüştüren bir ekipte çalışmak isterim.",
+      "notes": "Kurgusal örnek kayıt."
+    },
+    {
+      "company": "Örnek Kontrol Sistemleri",
+      "city": "Eskişehir",
+      "area": "Endüstriyel otomasyon",
+      "status": "Teyit bekliyor",
+      "notes": "Kurgusal örnek kayıt."
+    }
+  ]
+}

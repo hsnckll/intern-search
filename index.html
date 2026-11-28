@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intern Search</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell bar">
+      <span class="brand">Intern Search</span>
+      <div class="actions">
+        <input type="file" id="import-file" accept=".json,.csv" hidden>
+        <button type="button" id="import-button">İçe aktar</button>
+        <button type="button" id="export-button">Dışa aktar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="page-title">
+      <h1>Staj başvuruları</h1>
+      <button type="button" id="add-button" class="primary">Şirket ekle</button>
+    </div>
+
+    <dl class="stats" aria-label="Başvuru özeti">
+      <div><dt>Şirket</dt><dd id="total">0</dd></div>
+      <div><dt>Gönderim kaydı</dt><dd id="sent">0</dd></div>
+      <div><dt>Teslim sorunu</dt><dd id="failed">0</dd></div>
+    </dl>
+
+    <section class="research" aria-labelledby="research-title">
+      <h2 id="research-title">Şirket ve ilan ara</h2>
+      <form id="research-form">
+        <label>Şehir <input name="city" required placeholder="İzmir"></label>
+        <label>Alan <input name="area" required placeholder="Gömülü yazılım"></label>
+        <label>Arama türü
+          <select name="kind"><option value="şirket teknopark iletişim">Şirketler</option><option value="gönüllü staj ilanı">Staj ilanları</option></select>
+        </label>
+        <button type="submit">Aramayı aç</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="companies-title">
+      <div class="list-header">
+        <h2 id="companies-title">Şirket listesi</h2>
+        <div class="filters">
+          <label class="sr-only" for="query">Şirket, şehir veya alan ara</label>
+          <input id="query" type="search" placeholder="Şirket, şehir veya alan ara">
+          <label class="sr-only" for="status-filter">Başvuru durumuna göre filtrele</label>
+          <select id="status-filter"><option value="">Tüm durumlar</option></select>
+        </div>
+      </div>
+      <p class="notice" id="notice" role="status"></p>
+      <ul class="companies" id="companies"></ul>
+      <p id="empty" class="empty">Şirket ekleyerek veya bir listeyi içe aktararak başlayabilirsin.</p>
+    </section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="company-form">
+      <div class="bar">
+        <h2 id="editor-title">Şirket ekle</h2>
+        <button type="button" id="close-editor" aria-label="Pencereyi kapat">Kapat</button>
+      </div>
+      <div class="form-grid">
+        <label>Şirket <input name="company" required maxlength="160"></label>
+        <label>Şehir veya yerleşke <input name="city" maxlength="120"></label>
+        <label>Alan <input name="area" maxlength="160"></label>
+        <label>E-posta <input name="email" type="email" maxlength="254"></label>
+        <label>Başvuru veya kaynak bağlantısı <input name="source" type="url" placeholder="https://"></label>
+        <label><span id="status-label">Durum</span> <select name="status" aria-labelledby="status-label"></select></label>
+        <label>Şirket ölçeği
+          <select name="scale">
+            <option value="">Teyitsiz</option>
+            <option value="1">★</option><option value="2">★★</option><option value="3">★★★</option>
+            <option value="4">★★★★</option><option value="5">★★★★★</option>
+          </select>
+        </label>
+        <label class="wide">Şirkette ilgini çeken çalışma
+          <textarea name="interest" rows="2" placeholder="Üretim verilerini takip eden yazılım ekibinizle çalışmak isterim."></textarea>
+        </label>
+        <label class="wide">Takip notu <textarea name="notes" rows="2"></textarea></label>
+      </div>
+
+      <details id="draft-section">
+        <summary>E-posta taslağı</summary>
+        <div class="form-grid">
+          <label>Ad soyad <input name="applicant" autocomplete="name"></label>
+          <label>Hedef dönem <input name="term" placeholder="2027 bahar"></label>
+          <label class="wide">İlgili proje veya deneyim <textarea name="experience" rows="2" placeholder="Python ile ölçüm verilerini görselleştiren bir araç geliştirdim."></textarea></label>
+          <div class="actions wide"><button type="button" id="generate-draft">Taslak oluştur</button></div>
+          <label class="wide">Konu <input name="subject"></label>
+          <label class="wide">Metin <textarea name="body" rows="8"></textarea></label>
+        </div>
+      </details>
+      <p id="editor-notice" class="notice" role="status"></p>
+      <div class="bar editor-actions">
+        <button type="button" id="open-email">E-posta uygulamasında aç</button>
+        <button type="submit" class="primary">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="company-row">
+    <li class="company-row">
+      <div>
+        <h3 class="company-name"></h3>
+        <p class="company-detail"></p>
+      </div>
+      <div class="actions">
+        <span class="status"></span>
+        <a class="source" target="_blank" rel="noopener noreferrer">Başvuru kaynağı</a>
+        <button type="button" class="edit">Düzenle</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

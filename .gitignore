@@ -1,0 +1,14 @@
+.env
+.env.*
+data/
+outputs/
+private/
+node_modules/
+__pycache__/
+intern-search-export*.json
+drafts.json
+receipts.json
+*.xlsx
+*.xls
+*.pdf
+*.csv
