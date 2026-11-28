@@ -32,15 +32,17 @@
     </dl>
 
     <section class="research" aria-labelledby="research-title">
-      <h2 id="research-title">Şirket ve ilan ara</h2>
+      <h2 id="research-title">Codex ile şirket araştır</h2>
+      <p>Talebini Codex sohbetine yaz. Sonuç dosyasını bu ekrana aktararak başvuruları takip edebilirsin.</p>
       <form id="research-form">
-        <label>Şehir <input name="city" required placeholder="İzmir"></label>
-        <label>Alan <input name="area" required placeholder="Gömülü yazılım"></label>
-        <label>Arama türü
-          <select name="kind"><option value="şirket teknopark iletişim">Şirketler</option><option value="gönüllü staj ilanı">Staj ilanları</option></select>
-        </label>
-        <button type="submit">Aramayı aç</button>
+        <label for="research-request">Codex’e göndereceğin talep</label>
+        <textarea id="research-request" name="request" rows="3" required>İzmir genelinde gönüllü staj için yazılım, bilişim ve gömülü sistem şirketlerini araştır. Buca ve diğer ilçelerle teknoparklar da dahil olsun. Açık ilan olmasa da uygun şirketleri bul.</textarea>
+        <button type="submit">Codex talebini kopyala</button>
       </form>
+      <p class="notice" id="research-notice" role="status"></p>
+      <label class="prompt-output" id="research-output-label" hidden>Hazır talep
+        <textarea id="research-output" rows="6" readonly></textarea>
+      </label>
     </section>
 
     <section aria-labelledby="companies-title">

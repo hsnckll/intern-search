@@ -1,10 +1,10 @@
 # Intern Search
 
-Intern Search, staj için şirket araştırması, kişiselleştirilmiş e-posta taslağı ve başvuru takibini bir araya getiren bir tarayıcı uygulaması.
+Intern Search, Codex ile yürütülen staj şirketi araştırması ve başvuru takibi için bir iş akışı. Araştırmayı Codex sohbetinde iste. Tarayıcı arayüzünde bulunan şirketleri, başvuru kanallarını ve taslakları incele.
 
 ## Çalıştırma
 
-Bu klasördeki `index.html` dosyasını tarayıcıda aç. İstersen Python ile yerel bir sunucu başlatıp [uygulamayı tarayıcıda açabilirsin](http://localhost:8000).
+Depoyu indirip ZIP’i klasöre çıkar. Klasördeki `index.html` dosyasını tarayıcıda aç. Tek dosyalık sürüm oluşturmak için `python build-standalone.py` komutunu çalıştır ve üretilen `outputs/intern-search.html` dosyasını aç.
 
 ```sh
 python -m http.server 8000
@@ -12,9 +12,9 @@ python -m http.server 8000
 
 ## Kullanım
 
-1. Şehir ve çalışma alanı girerek staj ilanı veya şirket araştırması için arama aç.
-2. Şirketi, iletişim kaynağını ve ilgini çeken çalışmayı kaydet. Bir listeyi JSON ya da CSV olarak da içe aktarabilirsin.
-3. Kendi proje veya deneyimini yazıp taslak oluştur. Konuyu ve metni düzenledikten sonra istersen e-posta uygulamanda aç. CV’ni gönderim sırasında ekle.
+1. Codex sohbetinde isteğini doğal dille yaz. Örneğin “İzmir genelinde Buca ve teknoparklar dahil yazılım, bilişim ve gömülü sistem şirketlerini araştır. Açık ilan şartı koyma.” Arayüzdeki **Codex talebini kopyala** düğmesi aynı işi içe aktarım biçimini de belirterek istemeni sağlar.
+2. Codex, şirket sitelerini ve firma dizinlerini inceler. İlçeyi, şirketin çalışma alanını, yayımlanmış başvuru kanalını ve kaynak bağlantısını listeler. Proje bilgilerini veya CV’ni sohbette paylaşırsan şirkete özel gönüllü staj taslakları da isteyebilirsin.
+3. Codex’in ürettiği JSON dosyasını **İçe aktar** ile aç. Taslakları düzenle, başvuru kanalını aç veya mesajı e-posta uygulamanda kullan. Bir Gmail bağlantın varsa gönderimi ayrıca Codex’e isteyebilirsin.
 4. Gönderim, yanıt ve teslim durumunu güncelle. Listeyi taşımak veya yedeklemek için JSON olarak dışa aktar.
 
 ### Listeleri taşıma
@@ -23,4 +23,4 @@ python -m http.server 8000
 - Bir başvuru taslak paketi `{"drafts":[{"name":"...","to":"...","source":"...","subject":"...","body":"...","location":"..."}]}` biçimindeyse doğrudan içe aktarılabilir.
 - Uygulamanın oluşturduğu JSON yedeğini yeniden içe aktarabilirsin. Aynı şirket ve yerleşke için var olan kayıt önceliklidir.
 
-Veriler tarayıcının yerel deposunda tutulur. Aramalar tarayıcıda arama motorunu, e-posta bağlantısı cihazındaki e-posta uygulamasını açar. Depodaki örnek kayıtlar kurgusaldır. Kişisel yedeklerini `private/` klasöründe saklayabilirsin.
+Veriler tarayıcının yerel deposunda tutulur. E-posta bağlantısı cihazındaki e-posta uygulamasını açar. Depodaki örnek kayıtlar kurgusaldır. Kişisel yedeklerini `private/` klasöründe saklayabilirsin.

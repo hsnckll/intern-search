@@ -215,12 +215,30 @@ element("open-email").addEventListener("click", () => {
   editorNotice.textContent = "CV’ni e-posta uygulamanda ekleyebilirsin.";
 });
 
-element("research-form").addEventListener("submit", event => {
+element("research-form").addEventListener("submit", async event => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const url = new URL("https://www.google.com/search");
-  url.searchParams.set("q", ["city", "area", "kind"].map(key => data.get(key).trim()).join(" "));
-  window.open(url.href, "_blank", "noopener,noreferrer");
+  const request = element("research-request").value.trim();
+  const researchNotice = element("research-notice");
+  if (!request) {
+    researchNotice.textContent = "Önce araştırma talebini yaz.";
+    return;
+  }
+  const prompt = [
+    request,
+    "Araştırmayı sen yap. Resmî şirket sitelerini ve yerleşke dizinlerini kullan. Uygun şirketler için ilçeyi, faaliyet alanını, yayımlanmış başvuru adresini veya kariyer sayfasını ve kaynağı kaydet. Aynı şirketi veya adresi yineleme. Açık ilan şartı koyma.",
+    'Intern Search’e aktarılacak bir JSON dosyası hazırla. Biçim: {"schemaVersion":1,"companies":[{"company":"","city":"","area":"","email":"","source":"","notes":"","interest":"","subject":"","body":""}]}. Her şirket için city alanına ilçe veya yerleşkeyi, source alanına doğrulama bağlantısını, interest alanına belgelenmiş çalışma konusunu yaz. E-posta adresi yoksa email boş kalsın. Bir CV paylaşılmışsa gerçek deneyimi ilgili şirketin işiyle eşleştiren gönüllü staj taslaklarını yaz. Araştırma talebi tek başına gönderim yetkisi vermez.',
+  ].join("\n\n");
+  const output = element("research-output");
+  output.value = prompt;
+  element("research-output-label").hidden = false;
+  try {
+    await navigator.clipboard.writeText(prompt);
+    researchNotice.textContent = "Talep kopyalandı. Codex sohbetine yapıştır.";
+  } catch {
+    output.focus();
+    output.select();
+    researchNotice.textContent = "Seçili talebi kopyalayıp Codex sohbetine yapıştır.";
+  }
 });
 
 element("import-button").addEventListener("click", () => element("import-file").click());
